@@ -1,0 +1,12 @@
+<div id="map" class="h-screen"></div>
+
+<script>
+var map = L.map('map').setView([22.5, 88.3], 6);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+{% for r in data %}
+L.circleMarker([{{r.latitude}}, {{r.longitude}}], {
+  color: "{{ 'green' if r.verdict == 'Very Fertile' else 'red' }}"
+}).bindPopup("SFI: {{r.sfi}}<br>{{r.verdict}}").addTo(map);
+{% endfor %}
+</script>

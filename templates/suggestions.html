@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Soil Advisory Dashboard</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@700;900&display=swap');
+
+:root {
+  --soil:#7a4a2e;
+  --leaf:#00c853;
+  --sun:#ffd600;
+  --danger:#ff5252;
+}
+
+body {
+  margin:0;
+  font-family:'Inter',sans-serif;
+  background:repeating-linear-gradient(
+    45deg,#f4f1ec,#f4f1ec 20px,#efe7dc 20px,#efe7dc 40px
+  );
+}
+
+.hero {
+  background:var(--leaf);
+  border:6px solid #000;
+  box-shadow:10px 10px 0 #000;
+  margin:20px;
+  padding:25px;
+}
+
+.field-strip {
+  height:20px;
+  background:repeating-linear-gradient(
+    90deg,var(--soil),var(--soil) 40px,#5c3822 40px,#5c3822 80px
+  );
+  border-top:4px solid #000;
+  border-bottom:4px solid #000;
+}
+
+.dashboard {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:24px;
+  padding:20px;
+}
+
+.card {
+  background:#fff;
+  border:4px solid #000;
+  box-shadow:10px 10px 0 #000;
+  padding:20px;
+  text-align:center;
+}
+
+.circle {
+  width:140px;
+  height:140px;
+  border-radius:50%;
+  border:4px solid #000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:auto;
+  font-size:28px;
+  font-weight:900;
+}
+
+.zone {
+  margin:20px;
+  padding:20px;
+  background:#fff;
+  border:5px solid #000;
+  box-shadow:12px 12px 0 #000;
+}
+
+.good{background:var(--leaf);padding:6px 12px;border:3px solid #000;}
+.low{background:var(--sun);padding:6px 12px;border:3px solid #000;}
+.high{background:var(--danger);padding:6px 12px;border:3px solid #000;}
+
+ul{padding-left:20px;font-weight:800;}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+  <h1>🌾 Soil Advisory Dashboard</h1>
+</div>
+
+<div class="field-strip"></div>
+
+<div class="dashboard">
+  <div class="card"><div class="circle" id="nC"></div><p>Nitrogen</p></div>
+  <div class="card"><div class="circle" id="pC"></div><p>Phosphorus</p></div>
+  <div class="card"><div class="circle" id="kC"></div><p>Potassium</p></div>
+  <div class="card"><div class="circle" id="mC"></div><p>Moisture</p></div>
+</div>
+
+<div class="zone">
+  <h2>🌱 Soil Fertility Status</h2>
+  <p id="verdictBox"></p>
+</div>
+
+<div class="zone">
+  <h2>🧪 Advisory (4 Points)</h2>
+  <ul id="tips"></ul>
+</div>
+
+<div class="zone">
+  <h2>🚜 Recommended Crops</h2>
+  <ul id="crops"></ul>
+</div>
+
+<script>
+const q = new URLSearchParams(window.location.search);
+
+const N = parseFloat(q.get("n")) || 0;
+const P = parseFloat(q.get("p")) || 0;
+const K = parseFloat(q.get("k")) || 0;
+const M = parseFloat(q.get("m")) || 0;
+const SFI = parseFloat(q.get("sfi")) || 0;
+const verdict = q.get("verdict") || "Unknown";
+
+nC.innerText = N;
+pC.innerText = P;
+kC.innerText = K;
+mC.innerText = M + "%";
+
+if (SFI < 0.4)
+  verdictBox.innerHTML = `<span class="low">${verdict}</span>`;
+else if (SFI < 0.7)
+  verdictBox.innerHTML = `<span class="good">${verdict}</span>`;
+else
+  verdictBox.innerHTML = `<span class="high">${verdict}</span>`;
+
+tips.innerHTML = "";
+crops.innerHTML = "";
+
+if (SFI < 0.4) {
+  tips.innerHTML += "<li>Add organic compost</li>";
+  tips.innerHTML += "<li>Use bio-fertilizers</li>";
+  tips.innerHTML += "<li>Improve soil structure</li>";
+  tips.innerHTML += "<li>Avoid chemical overload</li>";
+  crops.innerHTML += "<li>Pulses</li><li>Millets</li>";
+}
+else if (SFI < 0.7) {
+  tips.innerHTML += "<li>Maintain balanced NPK</li>";
+  tips.innerHTML += "<li>Ensure proper irrigation</li>";
+  tips.innerHTML += "<li>Rotate crops seasonally</li>";
+  tips.innerHTML += "<li>Test soil annually</li>";
+  crops.innerHTML += "<li>Rice</li><li>Wheat</li><li>Maize</li>";
+}
+else {
+  tips.innerHTML += "<li>Reduce fertilizer dosage</li>";
+  tips.innerHTML += "<li>Prevent nutrient leaching</li>";
+  tips.innerHTML += "<li>Use cover crops</li>";
+  tips.innerHTML += "<li>Focus on yield optimization</li>";
+  crops.innerHTML += "<li>Vegetables</li><li>Sugarcane</li>";
+}
+</script>
+
+</body>
+</html>
