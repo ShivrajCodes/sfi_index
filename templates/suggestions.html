@@ -138,26 +138,42 @@ else
 tips.innerHTML = "";
 crops.innerHTML = "";
 
+/* -------- LOW FERTILITY -------- */
 if (SFI < 0.4) {
-  tips.innerHTML += "<li>Add organic compost</li>";
-  tips.innerHTML += "<li>Use bio-fertilizers</li>";
-  tips.innerHTML += "<li>Improve soil structure</li>";
-  tips.innerHTML += "<li>Avoid chemical overload</li>";
-  crops.innerHTML += "<li>Pulses</li><li>Millets</li>";
+  tips.innerHTML += "<li>Apply vermicompost or farmyard manure</li>";
+  tips.innerHTML += "<li>Grow green manure crops (sunhemp, dhaincha)</li>";
+  tips.innerHTML += "<li>Use bio-fertilizers to restore microbes</li>";
+  tips.innerHTML += "<li>Avoid excess chemical fertilizers</li>";
+
+  crops.innerHTML += "<li>Pulses (Chickpea, Lentil)</li>";
+  crops.innerHTML += "<li>Millets (Ragi, Bajra)</li>";
+  crops.innerHTML += "<li>Oilseeds (Mustard, Sesame)</li>";
 }
+
+/* -------- MODERATE FERTILITY -------- */
 else if (SFI < 0.7) {
-  tips.innerHTML += "<li>Maintain balanced NPK</li>";
-  tips.innerHTML += "<li>Ensure proper irrigation</li>";
-  tips.innerHTML += "<li>Rotate crops seasonally</li>";
-  tips.innerHTML += "<li>Test soil annually</li>";
-  crops.innerHTML += "<li>Rice</li><li>Wheat</li><li>Maize</li>";
+  tips.innerHTML += "<li>Maintain balanced N-P-K fertilization</li>";
+  tips.innerHTML += "<li>Adopt crop rotation with legumes</li>";
+  tips.innerHTML += "<li>Ensure proper irrigation scheduling</li>";
+  tips.innerHTML += "<li>Test soil once every year</li>";
+
+  crops.innerHTML += "<li>Rice</li>";
+  crops.innerHTML += "<li>Wheat</li>";
+  crops.innerHTML += "<li>Maize</li>";
+  crops.innerHTML += "<li>Groundnut</li>";
 }
+
+/* -------- HIGH FERTILITY -------- */
 else {
-  tips.innerHTML += "<li>Reduce fertilizer dosage</li>";
-  tips.innerHTML += "<li>Prevent nutrient leaching</li>";
-  tips.innerHTML += "<li>Use cover crops</li>";
-  tips.innerHTML += "<li>Focus on yield optimization</li>";
-  crops.innerHTML += "<li>Vegetables</li><li>Sugarcane</li>";
+  tips.innerHTML += "<li>Reduce fertilizer dosage gradually</li>";
+  tips.innerHTML += "<li>Prevent nutrient leaching using mulching</li>";
+  tips.innerHTML += "<li>Use cover crops in off-season</li>";
+  tips.innerHTML += "<li>Apply precision farming techniques</li>";
+
+  crops.innerHTML += "<li>Vegetables (Tomato, Brinjal, Cabbage)</li>";
+  crops.innerHTML += "<li>Sugarcane</li>";
+  crops.innerHTML += "<li>Banana</li>";
+  crops.innerHTML += "<li>High-value cash crops</li>";
 }
 </script>
 
